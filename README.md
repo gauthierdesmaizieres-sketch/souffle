@@ -8,7 +8,8 @@ Méditations guidées matin / soir en 3, 10 ou 20 min, assemblées au hasard à 
 - `generer_audio.py` : voix VoiceStudio. Lancer VoiceStudio, créer un profil de voix, puis
   `python generer_audio.py --voice "NomDuProfil" --nom "Nom affiché"`. À refaire pour chaque voix :
   elles s'ajoutent à `audio/manifest.json` et apparaissent en tête de la liste « Voix ».
-  Les fichiers déjà présents sont sautés (`--force` pour tout refaire, `--speed` pour le débit).
+  Les fichiers déjà présents sont sautés (`--force` pour tout refaire, `--speed` pour le débit, 0.85 par défaut,
+  `--steps` pour la qualité, 32 par défaut, 16 va deux fois plus vite).
   Sans audio, l'app utilise la voix du navigateur.
 - `audio/` : voix inventées Velours, Aube et Ancre. Générées avec OmniVoice, sous licence non
   commerciale : usage personnel uniquement.

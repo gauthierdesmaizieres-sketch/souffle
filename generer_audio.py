@@ -23,6 +23,18 @@ def segments(content):
     return out
 
 
+def speak(args, text, **extra):
+    body = json.dumps({"model": args.model, "voice": args.voice, "input": text,
+                       "response_format": args.format, "speed": args.speed, "language": "fr",
+                       "num_step": args.steps, **extra}).encode()
+    req = urllib.request.Request(args.url, body, {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        data = r.read()
+    if len(data) < 1000:  # erreur JSON renvoyée au lieu d'audio
+        raise SystemExit(f"réponse inattendue pour {text!r} : {data[:200]!r}")
+    return data
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--voice", required=True, help="nom du profil de voix dans VoiceStudio")
@@ -30,7 +42,8 @@ def main():
     p.add_argument("--url", default="http://localhost:3900/v1/audio/speech")
     p.add_argument("--model", default="tts-1")
     p.add_argument("--format", default="mp3")
-    p.add_argument("--speed", type=float, default=0.9)
+    p.add_argument("--speed", type=float, default=0.85)
+    p.add_argument("--steps", type=int, default=32, help="qualité : 16 rapide, 32 plus fluide")
     p.add_argument("--force", action="store_true")
     args = p.parse_args()
 
@@ -45,13 +58,11 @@ def main():
         name = f"{args.nom}/{sid}.{args.format}"
         dest = audio / name
         if args.force or not dest.exists():
-            body = json.dumps({"model": args.model, "voice": args.voice, "input": text,
-                               "response_format": args.format, "speed": args.speed, "language": "fr"}).encode()
-            req = urllib.request.Request(args.url, body, {"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=300) as r:
-                data = r.read()
-            if len(data) < 1000:  # erreur JSON renvoyée au lieu d'audio
-                raise SystemExit(f"{sid}: réponse inattendue {data[:200]!r}")
+            data = speak(args, text)
+            # Phrase bâclée (trop rapide ou coupée) : on la refait avec une durée imposée.
+            # shortcut: durée estimée pour un mp3 à 128 kbit/s, à revoir si --format change.
+            if args.format == "mp3" and len(text) / (len(data) / 16000) > 18:
+                data = speak(args, text, duration=max(1.2, len(text) / 13.5))
             dest.write_bytes(data)
             print(f"[{n}/{len(segs)}] {sid}")
         manifest[sid] = name
