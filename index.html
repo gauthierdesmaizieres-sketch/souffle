@@ -15,6 +15,8 @@
   .sub { color:var(--muted); margin-top:-20px; }
   .group { display:flex; gap:10px; }
   .group button { flex:1; padding:16px 0; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; cursor:pointer; }
+  #pratique { flex-wrap:wrap; }
+  #pratique button { flex:1 1 30%; padding:12px 6px; }
   .group button[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600; }
   .label { font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:8px; }
   .go { padding:18px; border:0; border-radius:999px; background:var(--accent); color:var(--accent-ink); font:600 1.1rem system-ui, sans-serif; cursor:pointer; }
@@ -41,6 +43,8 @@
       <div class="group" id="moment"><button data-v="matin">Matin</button><button data-v="soir">Soir</button></div></div>
     <div><div class="label">Durée</div>
       <div class="group" id="duree"><button data-v="3">3 min</button><button data-v="10">10 min</button><button data-v="20">20 min</button></div></div>
+    <div><div class="label">Pratique</div>
+      <div class="group" id="pratique"><button data-v="hasard">Au hasard</button><button data-v="corps">Scan du corps</button><button data-v="respiration">Respiration</button><button data-v="visualisation">Visualisation</button><button data-v="bienveillance">Bienveillance</button><button data-v="attention">Pleine conscience</button><button data-v="reflexion">Réflexion</button></div></div>
     <div><div class="label">Fond sonore</div>
       <div class="group" id="fond"><button data-v="aucun">Aucun</button><button data-v="pluie">Pluie</button><button data-v="ocean">Océan</button><button data-v="bols">Bols</button></div>
       <input type="range" id="volume" min="0" max="100" aria-label="Volume du fond sonore"></div>
@@ -60,7 +64,8 @@ const $ = (id) => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const state = { moment: new Date().getHours() < 15 ? 'matin' : 'soir', duree: [3, 10, 20].includes(store.get('souffle-duree')) ? store.get('souffle-duree') : 10,
-                fond: ['aucun', 'pluie', 'ocean', 'bols'].includes(store.get('souffle-fond')) ? store.get('souffle-fond') : 'aucun' };
+                fond: ['aucun', 'pluie', 'ocean', 'bols'].includes(store.get('souffle-fond')) ? store.get('souffle-fond') : 'aucun',
+                pratique: ['hasard', ...TYPES].includes(store.get('souffle-pratique')) ? store.get('souffle-pratique') : 'hasard' };
 let content, manifest = {}, run = null, amb = null;
 
 function bindGroup(id, key) {
@@ -69,7 +74,7 @@ function bindGroup(id, key) {
   btns.forEach((b) => b.onclick = () => { state[key] = key === 'duree' ? +b.dataset.v : b.dataset.v; store.set('souffle-' + key, state[key]); sync(); });
   sync();
 }
-bindGroup('moment', 'moment'); bindGroup('duree', 'duree'); bindGroup('fond', 'fond');
+bindGroup('moment', 'moment'); bindGroup('duree', 'duree'); bindGroup('fond', 'fond'); bindGroup('pratique', 'pratique');
 
 // Cloche et fonds sonores synthétisés : aucun fichier, aucun droit d'auteur.
 const ctx = () => (ctx.c ||= new AudioContext());
@@ -221,7 +226,7 @@ const wait = (s) => new Promise((done) => { const t = setTimeout(done, s * 1000)
 const END_QUIET = 20;  // dernières secondes : le fond sonore seul, sans voix
 
 async function start() {
-  const { steps, used, target } = compose(content, state.moment, state.duree, store.get('souffle-recent', []));
+  const { steps, used, target } = compose(content, state.moment, state.duree, store.get('souffle-recent', []), Math.random, state.pratique);
   store.set('souffle-recent', used);
   run = { stopped: false, t0: Date.now() };
   try { ctx().resume(); } catch {}  // doit partir du clic, avant tout await

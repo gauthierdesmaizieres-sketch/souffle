@@ -291,6 +291,259 @@
      ["S'il reste une zone tendue, respirez vers elle et laissez-la fondre.", 25],
      ["Tout le corps est lourd, chaud, détendu.", 25]
     ]
+   },
+   {
+    "id": "corps-mini",
+    "moment": "tous",
+    "durees": [
+     3
+    ],
+    "nom": "Scan corporel express",
+    "lines": [
+     ["Parcourons doucement le corps.", 1.5],
+     ["Le visage : relâchez le front, la mâchoire.", 6],
+     ["Les épaules, qui descendent.", 6],
+     ["Les bras et les mains, lourds.", 6],
+     ["Le ventre, qui se gonfle et se dégonfle.", 6],
+     ["Les jambes, jusqu'aux pieds.", 6],
+     ["Le corps entier, posé et détendu.", 10]
+    ]
+   },
+   {
+    "id": "corps-long3",
+    "moment": "tous",
+    "durees": [
+     20
+    ],
+    "nom": "Scan par le souffle",
+    "lines": [
+     ["Nous allons respirer vers chaque partie du corps.", 1.5],
+     ["À l'inspiration, imaginez que l'air va vers la zone que je nomme.", 1.5],
+     ["À l'expiration, laissez-la se détendre.", 6],
+     ["Respirez vers les pieds.", 12],
+     ["Vers les chevilles et les mollets.", 12],
+     ["Vers les genoux et les cuisses.", 12],
+     ["Vers le bassin et les hanches.", 12],
+     ["Vers le ventre, qui s'arrondit.", 12],
+     ["Vers le bas du dos, puis le haut du dos.", 12],
+     ["Vers la poitrine et le cœur.", 12],
+     ["Vers les épaules, qui s'élargissent.", 12],
+     ["Vers les bras, jusqu'au bout des doigts.", 12],
+     ["Vers la nuque et la gorge.", 12],
+     ["Vers le visage, les yeux, le front.", 12],
+     ["Vers le sommet de la tête.", 12],
+     ["Et maintenant, respirez avec tout le corps à la fois.", 20],
+     ["Comme si chaque partie de vous respirait.", 25]
+    ]
+   }
+  ],
+  "visualisation": [
+   {
+    "id": "theme-soleil",
+    "moment": "matin",
+    "nom": "Lumière du matin",
+    "lines": [
+     ["Imaginez une lumière douce et dorée au-dessus de votre tête, comme le soleil qui se lève.", 8],
+     ["À chaque inspiration, cette lumière descend un peu plus en vous.", 1.5],
+     ["Le visage, la gorge, la poitrine.", 12],
+     ["Elle réchauffe le ventre, les bras, les mains.", 10],
+     ["Elle descend dans les jambes, jusqu'aux pieds.", 10],
+     ["Tout votre corps est maintenant rempli de cette lumière tranquille.", 1.5],
+     ["Une énergie calme, disponible pour la journée.", 15]
+    ]
+   },
+   {
+    "id": "theme-lac",
+    "moment": "soir",
+    "nom": "Le lac",
+    "lines": [
+     ["Imaginez un lac au crépuscule.", 1.5],
+     ["L'eau est parfaitement immobile.", 8],
+     ["Le ciel se reflète à sa surface, rose, puis violet, puis bleu nuit.", 12],
+     ["Vous êtes assis sur la rive.", 1.5],
+     ["L'air est doux.", 1.5],
+     ["Vous entendez au loin quelques oiseaux qui se taisent.", 15],
+     ["Votre esprit est comme ce lac.", 1.5],
+     ["Les pensées sont de petites rides à la surface, qui s'effacent d'elles-mêmes.", 15],
+     ["Restez au bord de l'eau, tranquille.", 20]
+    ]
+   },
+   {
+    "id": "visu-foret",
+    "moment": "tous",
+    "nom": "La forêt",
+    "lines": [
+     ["Imaginez que vous marchez sur un sentier, dans une forêt.", 1.5],
+     ["Le sol est souple sous vos pieds, couvert de mousse et de feuilles.", 8],
+     ["La lumière passe entre les branches, par petites taches.", 10],
+     ["Respirez l'odeur de la terre et du bois.", 10],
+     ["Un peu plus loin, un ruisseau coule doucement.", 1.5],
+     ["Écoutez son murmure.", 12],
+     ["Asseyez-vous au pied d'un grand arbre.", 1.5],
+     ["Sentez son tronc solide contre votre dos.", 10],
+     ["Il est là depuis longtemps, il ne se presse pas.", 12],
+     ["Prenez un peu de son calme.", 20]
+    ]
+   },
+   {
+    "id": "visu-plage",
+    "moment": "tous",
+    "nom": "La plage",
+    "lines": [
+     ["Imaginez une plage presque déserte.", 1.5],
+     ["Le sable est tiède sous vos mains.", 8],
+     ["Les vagues arrivent, puis se retirent.", 1.5],
+     ["Elles arrivent, et se retirent encore.", 10],
+     ["Laissez votre respiration suivre leur rythme.", 15],
+     ["À chaque vague qui se retire, une tension s'en va avec elle.", 15],
+     ["Le vent est léger, il sent le sel.", 10],
+     ["Vous n'avez rien d'autre à faire que d'écouter la mer.", 20]
+    ]
+   },
+   {
+    "id": "visu-montagne",
+    "moment": "matin",
+    "nom": "La montagne",
+    "lines": [
+     ["Imaginez une montagne, grande et stable.", 1.5],
+     ["Sa base est large, profondément ancrée dans la terre.", 8],
+     ["Son sommet touche le ciel.", 8],
+     ["Autour d'elle, le temps change.", 1.5],
+     ["Le soleil, les nuages, la pluie, le vent.", 10],
+     ["La montagne, elle, reste là, immobile.", 10],
+     ["Devenez cette montagne.", 1.5],
+     ["Votre assise est sa base, votre tête est son sommet.", 12],
+     ["Les pensées et les émotions passent comme la météo.", 12],
+     ["Vous restez stable, quoi qu'il arrive.", 20]
+    ]
+   },
+   {
+    "id": "visu-refuge",
+    "moment": "soir",
+    "nom": "Le refuge",
+    "lines": [
+     ["Imaginez un endroit où vous vous sentez parfaitement en sécurité.", 1.5],
+     ["Un lieu réel ou inventé, peu importe.", 10],
+     ["Regardez autour de vous : les couleurs, la lumière.", 10],
+     ["Quelle est la température de l'air ?", 8],
+     ["Y a-t-il des sons, une odeur particulière ?", 10],
+     ["Installez-vous dans ce lieu, à l'endroit le plus confortable.", 12],
+     ["Ici, rien ne peut vous déranger.", 12],
+     ["Vous pourrez revenir dans ce refuge chaque fois que vous en aurez besoin.", 20]
+    ]
+   }
+  ],
+  "bienveillance": [
+   {
+    "id": "metta-1",
+    "moment": "tous",
+    "nom": "Bienveillance",
+    "lines": [
+     ["Posez une main sur votre cœur, si vous le souhaitez.", 6],
+     ["Pensez d'abord à vous-même, tel que vous êtes aujourd'hui.", 1.5],
+     ["Répétez intérieurement : que je sois en paix.", 8],
+     ["Que je sois en bonne santé.", 8],
+     ["Que je vive avec facilité.", 12],
+     ["Pensez maintenant à une personne que vous aimez.", 1.5],
+     ["Voyez son visage, son sourire.", 6],
+     ["Qu'elle soit en paix, qu'elle soit en bonne santé.", 12],
+     ["Pensez à quelqu'un que vous croisez sans vraiment le connaître.", 1.5],
+     ["Un voisin, un commerçant, un passant.", 6],
+     ["Cette personne aussi souhaite être heureuse.", 1.5],
+     ["Qu'elle soit en paix, elle aussi.", 12],
+     ["Enfin, élargissez ce souhait à tous les êtres, partout.", 1.5],
+     ["Que tous soient en paix.", 20]
+    ]
+   },
+   {
+    "id": "metta-2",
+    "moment": "soir",
+    "nom": "Douceur envers soi",
+    "lines": [
+     ["Repensez à un moment de la journée où vous avez été dur avec vous-même.", 10],
+     ["Remarquez ce que cela fait dans le corps.", 10],
+     ["Maintenant, imaginez qu'un ami vive la même chose.", 1.5],
+     ["Que lui diriez-vous ?", 12],
+     ["Offrez-vous ces mêmes mots.", 12],
+     ["Vous avez fait de votre mieux, avec ce que vous aviez.", 10],
+     ["Chacun fait des erreurs, c'est humain.", 12],
+     ["Laissez une chaleur douce se répandre dans la poitrine.", 20]
+    ]
+   },
+   {
+    "id": "metta-3",
+    "moment": "matin",
+    "nom": "Bienveillance pour la journée",
+    "lines": [
+     ["Pensez aux personnes que vous allez croiser aujourd'hui.", 8],
+     ["Vos proches, vos collègues, des inconnus.", 8],
+     ["Chacun porte ses propres soucis, que vous ne voyez pas.", 10],
+     ["Souhaitez-leur intérieurement une bonne journée.", 12],
+     ["Et souhaitez-vous la même chose.", 1.5],
+     ["Que cette journée soit douce pour moi aussi.", 15],
+     ["Gardez ce sentiment avec vous en ouvrant les yeux tout à l'heure.", 12]
+    ]
+   }
+  ],
+  "attention": [
+   {
+    "id": "att-sons",
+    "moment": "tous",
+    "nom": "Écoute des sons",
+    "lines": [
+     ["Portez maintenant votre attention sur les sons.", 6],
+     ["Ne cherchez pas à les nommer.", 1.5],
+     ["Accueillez-les simplement, comme ils viennent.", 12],
+     ["Les sons les plus lointains.", 12],
+     ["Puis les sons proches, dans la pièce.", 12],
+     ["Et peut-être le son de votre propre respiration.", 12],
+     ["Remarquez le silence entre les sons.", 15],
+     ["Les sons apparaissent, puis disparaissent, sans effort de votre part.", 15]
+    ]
+   },
+   {
+    "id": "att-pensees",
+    "moment": "tous",
+    "nom": "Observer les pensées",
+    "lines": [
+     ["Observez maintenant vos pensées.", 1.5],
+     ["Imaginez que vous êtes allongé dans l'herbe, à regarder le ciel.", 8],
+     ["Chaque pensée est un nuage qui passe.", 10],
+     ["Vous n'avez pas besoin de le suivre, ni de le chasser.", 12],
+     ["Notez simplement : tiens, une pensée.", 1.5],
+     ["Et regardez-la s'éloigner.", 15],
+     ["Si vous êtes emporté, ce n'est pas grave.", 1.5],
+     ["Revenez au ciel, vaste et calme, derrière les nuages.", 20]
+    ]
+   },
+   {
+    "id": "att-sens",
+    "moment": "matin",
+    "nom": "Les cinq sens",
+    "lines": [
+     ["Faisons le tour de vos sens.", 1.5],
+     ["Sans ouvrir les yeux, remarquez la lumière à travers vos paupières.", 8],
+     ["Écoutez trois sons différents.", 12],
+     ["Sentez la texture de vos vêtements sur la peau.", 10],
+     ["La température de l'air sur le visage.", 8],
+     ["Y a-t-il une odeur, même légère ?", 8],
+     ["Un goût dans la bouche ?", 8],
+     ["Vous êtes ici, maintenant, pleinement éveillé.", 12]
+    ]
+   },
+   {
+    "id": "att-compter",
+    "moment": "tous",
+    "nom": "Compter les souffles",
+    "lines": [
+     ["Nous allons compter les respirations.", 1.5],
+     ["Comptez un à l'expiration, puis deux à la suivante, jusqu'à dix.", 1.5],
+     ["Arrivé à dix, recommencez à un.", 1.5],
+     ["Si vous perdez le compte, ce n'est pas grave : reprenez à un.", 25],
+     ["Continuez à compter, tranquillement.", 30],
+     ["Remarquez combien l'esprit aime vagabonder, sans le juger.", 25],
+     ["Laissez maintenant le compte, et respirez simplement.", 12]
+    ]
    }
   ],
   "theme": [
@@ -311,20 +564,6 @@
      ["Répétez-le intérieurement à chaque expiration.", 15],
      ["Ce mot sera votre point d'appui.", 1.5],
      ["Vous pourrez y revenir à tout moment de la journée.", 8]
-    ]
-   },
-   {
-    "id": "theme-soleil",
-    "moment": "matin",
-    "nom": "Lumière du matin",
-    "lines": [
-     ["Imaginez une lumière douce et dorée au-dessus de votre tête, comme le soleil qui se lève.", 8],
-     ["À chaque inspiration, cette lumière descend un peu plus en vous.", 1.5],
-     ["Le visage, la gorge, la poitrine.", 12],
-     ["Elle réchauffe le ventre, les bras, les mains.", 10],
-     ["Elle descend dans les jambes, jusqu'aux pieds.", 10],
-     ["Tout votre corps est maintenant rempli de cette lumière tranquille.", 1.5],
-     ["Une énergie calme, disponible pour la journée.", 15]
     ]
    },
    {
@@ -371,22 +610,6 @@
      ["Une autre feuille.", 1.5],
      ["Et la rivière l'emporte.", 20],
      ["L'esprit devient plus calme, comme l'eau qui s'apaise.", 12]
-    ]
-   },
-   {
-    "id": "theme-lac",
-    "moment": "soir",
-    "nom": "Le lac",
-    "lines": [
-     ["Imaginez un lac au crépuscule.", 1.5],
-     ["L'eau est parfaitement immobile.", 8],
-     ["Le ciel se reflète à sa surface, rose, puis violet, puis bleu nuit.", 12],
-     ["Vous êtes assis sur la rive.", 1.5],
-     ["L'air est doux.", 1.5],
-     ["Vous entendez au loin quelques oiseaux qui se taisent.", 15],
-     ["Votre esprit est comme ce lac.", 1.5],
-     ["Les pensées sont de petites rides à la surface, qui s'effacent d'elles-mêmes.", 15],
-     ["Restez au bord de l'eau, tranquille.", 20]
     ]
    }
   ],

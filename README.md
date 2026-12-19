@@ -3,7 +3,9 @@
 Méditations guidées matin / soir en 3, 10 ou 20 min, assemblées au hasard à chaque séance.
 
 - `content.json` : tous les textes (ajoute des variantes ici pour plus de variété).
-- `compose.js` : assemble une séance et ajuste les silences pour tenir la durée.
+- `compose.js` : assemble une séance selon la pratique choisie (scan du corps, respiration,
+  visualisation, bienveillance, pleine conscience, réflexion, ou au hasard) et ajuste les silences
+  pour tenir la durée. `PLANS` dit quels blocs de `content.json` composent chaque pratique.
 - `index.html` : l'app. Lancer : `python -m http.server 8124` puis http://localhost:8124
 - `generer_audio.py` : voix VoiceStudio. Lancer VoiceStudio, créer un profil de voix, puis
   `python generer_audio.py --voice "NomDuProfil" --nom "Nom affiché"`. À refaire pour chaque voix :
